@@ -14,7 +14,10 @@
     <p class="sub">🔭 ค้นหาชื่อกลุ่มดาวจากตัวอักษรที่ต้องการ 🌙</p>
 
     <label for="query">พิมพ์ตัวอักษรที่ต้องการค้นหา</label>
-    <input id="query" type="search" placeholder="เช่น ย ต หรือ ยต" autocomplete="off">
+    <div class="search-row">
+      <input id="query" type="search" placeholder="เช่น ย ต หรือ ยต" autocomplete="off" enterkeyhint="search">
+      <button id="send" type="button">🔍</button>
+    </div>
     <p class="hint">ระบบจะหาเฉพาะชื่อที่มีตัวอักษรทุกตัวที่พิมพ์ ไม่จำเป็นต้องเรียงลำดับหรืออยู่ติดกัน ช่องว่างจะถูกละเว้น</p>
 
     <div class="results-head">

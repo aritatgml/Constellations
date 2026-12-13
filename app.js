@@ -46,7 +46,15 @@ function render() {
 }
 
 dataInput.value = words.join("\n");
-queryInput.addEventListener("input", render);
+// Dismiss the iPad keyboard after "sending" (button tap or Return key)
+function submitSearch() {
+  render();
+  queryInput.blur();
+}
+document.getElementById("send").addEventListener("click", submitSearch);
+queryInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); submitSearch(); }
+});
 
 document.getElementById("save").addEventListener("click", () => {
   const next = cleanLines(dataInput.value);
