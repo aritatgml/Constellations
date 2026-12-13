@@ -26,7 +26,7 @@ function render() {
   const matches = words.filter(word => {
     const normalized = word.normalize("NFC");
     return required.every(char => normalized.includes(char));
-  }).sort((a, b) => Array.from(b).length - Array.from(a).length);
+  }).sort((a, b) => Array.from(a).length - Array.from(b).length);
 
   count.textContent = `${matches.length} รายการ`;
   resultsList.replaceChildren();
