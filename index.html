@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>✨ Little Star Finder 🔭</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="panel">
+    <h1>✨ Little Star Finder 🌟</h1>
+    <p class="sub">🔭 ค้นหาชื่อกลุ่มดาวจากตัวอักษรที่ต้องการ 🌙</p>
+
+    <label for="query">พิมพ์ตัวอักษรที่ต้องการค้นหา</label>
+    <input id="query" type="search" placeholder="เช่น ย ต หรือ ยต" autocomplete="off">
+    <p class="hint">ระบบจะหาเฉพาะชื่อที่มีตัวอักษรทุกตัวที่พิมพ์ ไม่จำเป็นต้องเรียงลำดับหรืออยู่ติดกัน ช่องว่างจะถูกละเว้น</p>
+
+    <div class="results-head">
+      <strong>ผลการค้นหา</strong>
+      <span class="count" id="count">0 รายการ</span>
+    </div>
+    <ul id="results"><li class="empty">ใส่ตัวอักษรเพื่อเริ่มค้นหา</li></ul>
+
+    <details>
+      <summary>จัดการรายการกลุ่มดาว (วางชื่อทั้ง 88 กลุ่มที่นี่)</summary>
+      <p class="hint">ใส่หนึ่งชื่อในแต่ละบรรทัด เช่น “กลุ่มดาวนายพราน” จากนั้นกดบันทึก รายการจะถูกเก็บไว้ใน Browser เครื่องนี้</p>
+      <label for="data">รายการชื่อกลุ่มดาว</label>
+      <textarea id="data" spellcheck="false" placeholder="กลุ่มดาวคนเลี้ยงสัตว์&#10;กลุ่มดาวปลา&#10;กลุ่มดาวนายพราน"></textarea>
+      <div class="toolbar">
+        <button id="save">บันทึกรายการ</button>
+        <button class="secondary" id="reset">คืนค่าตัวอย่าง</button>
+        <button class="secondary" id="export">ดาวน์โหลดรายการ .txt</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </details>
+  </section>
+</main>
+
+<!-- Order matters: data first, then app logic -->
+<script src="data/constellations.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
